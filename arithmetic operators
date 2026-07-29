@@ -1,0 +1,87 @@
+import java.util.Scanner;
+
+interface Calculator {
+    int add(int n1, int n2);
+    int sub(int n1, int n2);
+    int mul(int n1, int n2);
+    int div(int n1, int n2);
+}
+
+class Operation implements Calculator {
+
+    public int add(int n1, int n2) {
+        return n1 + n2;
+    }
+
+    public int sub(int n1, int n2) {
+        return n1 - n2;
+    }
+
+    public int mul(int n1, int n2) {
+        return n1 * n2;
+    }
+
+    public int div(int n1, int n2) {
+        return n1 / n2;
+    }
+}
+
+public class Ex5 {
+
+    public static void main(String[] args) {
+
+        Scanner s = new Scanner(System.in);
+        Operation o = new Operation();
+
+        while (true) {
+
+            System.out.println("\n--- ARITHMETIC OPERATIONS ---");
+            System.out.println("1. Addition");
+            System.out.println("2. Subtraction");
+            System.out.println("3. Multiplication");
+            System.out.println("4. Division");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+
+            int ch = s.nextInt();
+
+            if (ch == 5) {
+                System.out.println("Program Ended.");
+                break;
+            }
+
+            System.out.print("Enter first number: ");
+            int a = s.nextInt();
+
+            System.out.print("Enter second number: ");
+            int b = s.nextInt();
+
+            switch (ch) {
+
+                case 1:
+                    System.out.println("Result = " + o.add(a, b));
+                    break;
+
+                case 2:
+                    System.out.println("Result = " + o.sub(a, b));
+                    break;
+
+                case 3:
+                    System.out.println("Result = " + o.mul(a, b));
+                    break;
+
+                case 4:
+                    if (b != 0)
+                        System.out.println("Result = " + o.div(a, b));
+                    else
+                        System.out.println("Division by zero is not possible.");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice.");
+            }
+        }
+
+        s.close();
+    }
+}
